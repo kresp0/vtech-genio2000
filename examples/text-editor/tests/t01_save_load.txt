@@ -1,0 +1,57 @@
+# Save to a blank Super Memoria (formats it), clear, load it back.
+wait 2.5
+type hola|mundo
+wait 0.3
+press RESPUESTA
+wait 0.3
+screen
+press 7
+waitfor 0 GUARDAR COMO (.TXT): 5
+type prueba
+wait 0.2
+expect 1 PRUEBA_
+press INTRO
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart none
+wait 0.3
+cart sm
+press INTRO
+waitfor 1 SMFS. FORMATEAR? 5
+press INTRO
+waitfor 0 GUARDADO. 10
+expect 3 editor y pulsa INTRO
+sram saved1.bin
+press INTRO
+wait 0.3
+expect 0 GUARDADO.
+cart rom
+press INTRO
+wait 1
+screen
+expect 0 hola
+expect 1 mundo
+press RESPUESTA
+wait 0.3
+press 4
+wait 0.3
+press INTRO
+wait 0.5
+expect 0
+press RESPUESTA
+wait 0.3
+press 8
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart sm
+press INTRO
+waitfor 0 CARGAR (<- ->): 5
+expect 1 PRUEBA.TXT
+expect 2 00010 bytes
+press INTRO
+waitfor 0 CARGADO. 10
+cart rom
+press INTRO
+wait 1
+screen
+expect 0 hola
+expect 1 mundo
+quit

@@ -6,7 +6,7 @@
 4. **Display, keyboard, cartridges**: LCD_INTERNALS, KEYBOARD_INTERNALS, CARTRIDGE_INTERFACE (signatures `YE`, `GA`, `11` shown in the bytes; `YE` tested in EMU and on HW with `hwtest`; `GA` and `11` not tested on HW).
 5. **BASIC**: BASIC_INTERNALS/TOKENS (tables resolved; no PEEK/POKE/CALL/USR; 55 words removed). *Missing*: data format and functions.
 6. **Reusable routines**: FIRMWARE_API (74 entry points; about 25 identified; example verified in EMU). Key reading and sound are still to be documented.
-7. **Maximum demonstrable expansion**: 128 KiB of cartridge ROM (A0-A16 of the connector) = **PROBABLE** (from the pinout only); on HW with a 32 KiB EEPROM only bit 1 of selector 03 moves A14 (HW_RESULTS_20261110): to be tested with a larger ROM (E4). RAM in the cartridge: BASIC seems to use it (HIDDEN_FEATURES); `/WR` was not seen on the EEPROM (E1 open).
+7. **Maximum demonstrable expansion**: 128 KiB of cartridge ROM (A0-A16 of the connector) = **PROBABLE** (from the pinout only); on HW with a 32 KiB EEPROM only bit 1 of selector 03 moves A14 (HW_RESULTS_20261110): to be tested with a larger ROM (E4). RAM in the cartridge: the Super Memoria works, writes included (HW, `SUPER_MEMORIA.md`).
 8. **Cartridge with Wi-Fi**: CARTRIDGE_DEVELOPMENT; the path with the most evidence is loader ROM + 8 KiB internal RAM + link through the printer port (E); dual-port SRAM (D) is feasible but needs E1.
 9. **Undocumented functions** (and now two ROM revisions: ROM_REVISIONS; BASIC storage points to a cartridge with RAM): HIDDEN_FEATURES (`GA` signature, RST 30h, RAM hooks, non-volatile storage support). No factory mode found (not explored in depth).
 10. **Improvements for MAME**: MAME_VALIDATION (3 minor points; no urgent fix).

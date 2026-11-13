@@ -10,7 +10,7 @@
 |---|---|---|
 | Up to 128 KiB of ROM through pages | PROBABLE | A14-A16 driven by the system; only 80/81 used by the firmware, pages 2-7 **untested** |
 | More than 128 KiB with an own latch | HYPOTHESIS | requires writing a register in the cartridge; `/WR` present; not verified whether the system generates the write |
-| RAM in the cartridge | HYPOTHESIS | same dependence on `/WR`; the internal RAM (8 KiB at C000-DFFF) stays free for the program |
+| RAM in the cartridge | HW | `/WR` reaches the cartridge (the Super Memoria, `SUPER_MEMORIA.md`); the internal RAM (8 KiB at C000-DFFF) stays free for the program |
 | Keyboard/LCD reading through the firmware API | CONFIRMED (code) | requires `EI` and the ISR to stay alive; see INTERRUPTS |
 | Communication with an ESP32 | (a) HW, (b) HYPOTHESIS | options: (a) bit-bang through the printer port (0x10 data, 0x11 BUSY): **a two-way soft UART works on HW** (2026-11-13, `examples/pc-link`: transmit and receive, 2400-76800 baud with every packet good, 115200-128000 experimental; `docs/hardware/PRINTER_PORT.md`), (b) a register mapped in the cartridge space (read yes; write depends on E1) |
 

@@ -7,7 +7,7 @@
 | Q2 | Complete map of the BASIC RAM variables (D0xx-D3xx) and of the activity ones (DBxx/DDxx) | access-driven analysis; compare with MAME RAM dumps in different states |
 | Q3 | Dispatch table of numeric functions (`B7:5608`/`58A5`) and handlers of `SGN...MID$`, operators | trace the evaluation of each function in MAME (`PRINT SGN(...)`, etc.) to fix the token->address map |
 | Q4 | Representation of tokenised lines, variables, strings, arrays; memory and precision limits | RAM dumps with example programs; read `B7:5B49 (NEW)`, `5BF6...`, `6BC6 (DELETE)` |
-| Q5 | `LOAD/SAVE/DIR/ERASE/FORMAT/LPRINT`: which device they use. **CLUE (PROBABLE, code reading)**: a cartridge with RAM; `7:79BA` requires the signature `55 AA EE` at `8000` (+`BB 46` at `8006`), writes and reads back `8000-8002`, directory at `8050` (16-byte entries, up to 112) and data at `8800`/`9000` with `OUT (03),80/81`. Still to be confirmed in MAME/HW | analyse 7:79BA, 7B28, 7827... and the I/O accesses they cause (no IN/OUT other than those seen: RAM?) |
+| Q5 | `LOAD/SAVE/DIR/ERASE/FORMAT/LPRINT`: which device they use. **CLUE (PROBABLE, code reading)**: a cartridge with RAM; `7:79BA` requires the signature `55 AA EE` at `8000` (+`BB 46` at `8006`), writes and reads back `8000-8002`, directory at `8050` (16-byte entries, up to 112) and data at `8800`/`9000` with `OUT (03),80/81`. **Answered**: the Super Memoria RAM cartridge; its format is in `SUPER_MEMORIA.md` (FW, checksum checked on a real cartridge, HW). `LPRINT` is not covered | - |
 | Q6 | Control codes of `lcd_putc` (`3572/351D/3528/34E8`) and scrolling | disassemble and EMU tests with CHR$ |
 | Q7 | `0098` (123D, 62 calls): sound?; `004D` (106 calls) and `004A`: key reading? | disassemble and trace |
 | Q8 | Keyboard debounce/repeat/combinations (`DB04-DB06`, `02DA...03xx`) | analysis of 0x0211-0x03AC |
@@ -24,7 +24,7 @@
 
 | ID | Experiment | Reason |
 |---|---|---|
-| E1 | Cartridge with RAM at 8000-BFFF: write and read back | decides whether a cartridge with RAM/own latch is feasible (`/WR`). **Partial**: the stage K probe saw no write cycle on the EEPROM (not conclusive); BASIC seems to use a cartridge with RAM |
+| E1 | Cartridge with RAM at 8000-BFFF: write and read back | decides whether a cartridge with RAM/own latch is feasible (`/WR`). **Answered (HW, 2026-11-13)**: writes reach the Super Memoria RAM cartridge (`examples/supermem-test`, `SUPER_MEMORIA.md`). The stage K probe saw no write cycle on the EEPROM because that board's `/WE` is not connected |
 | E2 | Read port 0x00 (`IN` only) and 0x02-0x06 (read only) | confirm they are not readable / what is there. **DONE (HW 2026-11-10)**: 00-09 give FF; 0x11/0x12 repeat every 0x20. |
 | E3 | Cartridge with signature `47 41` and `11` in the menu | confirm the two modes of CARTUCHOS ADICIONALES. GA image prepared (`hwtest`), **not run** |
 | E4 | Pages 2-7 of a cartridge (128 KiB ROM with a mark per page) | confirm 3 page bits and maximum capacity. **Partial**: with 32 KiB only bit 1 moves A14; a larger ROM is missing |

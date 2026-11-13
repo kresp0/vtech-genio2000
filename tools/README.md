@@ -13,6 +13,7 @@ git clone https://github.com/kresp0/vtech-genio2000-rom-dumper tools/dumper
 | `analysis-tests/` | Tests that pin the findings of the firmware documents | your own ROM dump |
 | `example-cartridge/` | A minimal machine-code cartridge that prints a message through the firmware API | SDCC |
 | `mame/` | Helpers used while preparing the MAME driver: keyboard-port generator, timing and sound scripts, layout checks | a MAME working tree (`GENIO_MAME_DIR`) |
+| `smfs/` | `smfs.py`: lists, checks, extracts and writes files in a 32 KiB image of a Super Memoria in SMFS (`docs/SMFS.md`), such as the dump that `examples/supermem-test` sends | Python 3 |
 | `mame-tests/` | Automated tests of the MAME driver (they need the private ROMs, which are never published) | a MAME build with the `genio2000` driver |
 
 ## What has been run in this layout

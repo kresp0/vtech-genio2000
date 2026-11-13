@@ -15,7 +15,7 @@
 ## Cartridge memory
 * Window 8000-BFFF (16 KiB visible at a time). Page selection: `OUT (03h)` with bit 7 = 1; the firmware only uses pages `80`/`81` (and `DFF3+1` when crossing 0xC000 while reading data, so it can chain more pages).
 * Connector (36 contacts; pinout and netlist of a HotKey Rev D board plus 7 measurements): lines **A0-A16** (contact 12 = A16, 17 = A14, 19 = A15), D0-D7, `/RD` (33), `/WR` (5), +5 V (34), GND (18, 32), X1-X4, X36, "/RST" (35); **there is no A17+**. Since the CPU window 8000-BFFF has A15=1, A14=0 fixed, to see more than 16 KiB the system must **drive A14/A15/A16 as page bits** (PROBABLE; bits 0-2 of `P_BANK2`). Hence **direct maximum about 128 KiB (8 pages)** (matches the commercial ROM 27-5585-00 of 131,072 B according to MAME; HYPOTHESIS about the real wiring).
-* `/WR` is on the connector: a cartridge can register writes (RAM, own bank latch). Does the system generate `/WR` towards the cartridge for writes to 8000-BFFF? **UNKNOWN** (experiment E1 in UNRESOLVED_QUESTIONS).
+* `/WR` is on the connector: a cartridge can register writes (RAM, own bank latch). The system does generate `/WR` towards the cartridge for writes to 8000-BFFF: writes reach the Super Memoria's RAM (HW, `SUPER_MEMORIA.md`).
 
 ## HW measurements (2026-11-10, `hwtest` with a 32 KiB AT28C256 EEPROM; HW_RESULTS_20261110)
 * The `YE` start works: `IFF2=0` on entry, `DFF3=80`, `DFF4=14`, `DFF5/6=0033`. The `GA` (menu) and `11` variants have **not** been tested on HW.

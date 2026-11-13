@@ -21,3 +21,4 @@ build/
 deliverables/
 __pycache__/
 *.pyc
+examples/text-editor/work/

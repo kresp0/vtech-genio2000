@@ -1,0 +1,11 @@
+# The image with the editor in both halves (an EEPROM without sm_blob): 7 and 8 only say so.
+wait 2.5
+type abc
+press RESPUESTA
+wait 0.3
+press 7
+wait 0.3
+expect 3 FALTA LA PAGINA 0x83
+wait 1
+expect 0 abc
+quit

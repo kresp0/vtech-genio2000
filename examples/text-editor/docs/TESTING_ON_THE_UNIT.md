@@ -8,10 +8,10 @@ Preparation: burn the image, connect **only** DATA0 -> RXD and ground, and on th
 ## A. Start-up and screen
 | # | Action | Expected |
 |---|---|---|
-| A1 | power on with the cartridge | title screen "EDITOR GENIO 2000", `RAM doc 6144 OK` (about 1 s) and an empty screen with an underline cursor; the speaker is not heard |
+| A1 | power on with the cartridge | title screen "EDITOR GENIO 2000", `RAM doc 3584 OK` (about 1 s) and an empty screen with an underline cursor; the speaker is not heard |
 | A2 | type `ÁÍÓÚ` (SHIFT+ALT+A, I, O, U) | the 4 glyphs with a thin 2 px accent (`01 02`), row 7 empty; Á comes out in the first cell (code 0x00 raw) |
 | A3 | type `ñ Ñ ü Ü ¿ ¡ É` | correct native CGROM glyphs |
-| A4 | the PC receives a HELLO at start-up (`ram_ok = 6144`) | `receiver` counts it as a frame (no protocol error) |
+| A4 | the PC receives a HELLO at start-up (`ram_ok = 3584`) | `receiver` counts it as a frame (no protocol error) |
 
 ## B. Modifiers
 | # | Action | Expected |
@@ -45,7 +45,7 @@ Preparation: burn the image, connect **only** DATA0 -> RXD and ground, and on th
 | D4 | INS | underline cursor <-> blinking block; in overwrite mode typing replaces |
 | D5 | REPETIR/BORRAR, DEL | delete previous / next; held they repeat (about 0.5 s + about 0.1 s) |
 | D6 | SHIFT+BORRAR (REPETIR), SHIFT+AYUDA (TAB) | repeats the last character; indent to a multiple of 4 |
-| D7 | hold a letter until the document is full (6144) | `MEMORIA LLENA` on the last row; no text is lost; deleting frees space |
+| D7 | hold a letter until the document is full (3584) | `MEMORIA LLENA` on the last row; no text is lost; deleting frees space |
 | D8 | AYUDA (left/right turn the 5 pages), SHIFT+PAUSA, RESPUESTA (menu 1-6) | correct screens and, on leaving, the text intact |
 | D9 | menu 5 "Redibujar" | accents and text stay the same |
 | D10 | ALT+Ñ and menu 4 | ask for confirmation; INTRO clears, another key cancels |
@@ -78,6 +78,18 @@ Preparation: burn the image, connect **only** DATA0 -> RXD and ground, and on th
 | G2 | a short tap of OFF | does not switch off |
 | G3 | power on with OFF pressed | ignored until released once |
 | G4 | toggle CAPS LOCK 20 times | the unit does **not** switch off or make a sound |
+
+## I. SAVE and LOAD on the Super Memoria (dump the cartridge first with `examples/supermem-test` if it holds anything)
+| # | Action | Expected |
+|---|---|---|
+| I1 | a few lines with `ñ` and accents; RESPUESTA, 7, a name, INTRO; swap to the Super Memoria, INTRO | an unformatted (or firmware-format) cartridge asks `FORMATEAR?`; after INTRO: `GUARDADO.` and the request to put the editor back |
+| I2 | put the editor back, INTRO | the text and the cursor as they were |
+| I3 | RESPUESTA, 4, INTRO (empty document); RESPUESTA, 8; swap, INTRO | the picker shows `NAME.TXT` with its size; INTRO: `CARGADO.`; back in the editor the text is identical |
+| I4 | save again with the same name | `SUSTITUIR?`; INTRO: `GUARDADO.` |
+| I5 | press INTRO at the swap request without swapping | `Sigue puesto el cartucho del editor.` |
+| I6 | RESPUESTA at the swap request | back in the editor, nothing changed |
+| I7 | dump the cartridge with `supermem-test` and run `tools/smfs/smfs.py` on `supermem_80_81_32K.bin` | every file `ok` |
+| I8 | switch off, leave the Super Memoria out for a day, load the file again | identical text (battery) |
 
 ## H. Timing (adjustable in `src/genio_text_editor_gl4000.c`)
 `GE_TICK_ITERS`, `GE_REP_DELAY`, `GE_REP_RATE`, `GE_EXIT_HOLD`, `GE_FLASH_TICKS`: nominal values computed with a clock of about 6.16 MHz deduced from T642; **measure**: initial repeat about 0.5 s, then about every 0.1 s, leaving the diagnostic about 1.5 s.

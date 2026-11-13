@@ -28,6 +28,7 @@ Address conventions: `B<k>@<window>:<logical address>` (for example `B7@4000:565
 | CARTRIDGE_INTERFACE / CARTRIDGE_DEVELOPMENT | Cartridges and expansion |
 | FIRMWARE_API | Reusable routines |
 | DATA_FORMATS / HIDDEN_FEATURES / MAME_VALIDATION | Resources, hidden features, comparison with MAME |
+| SUPER_MEMORIA | The Super Memoria RAM cartridge and the firmware's file system on it |
 | HW_RESULTS_20261110 | First measurements of the `hwtest` cartridge on a real unit (clock, port 03, RAM, ports, LCD) |
 | ROM_REVISIONS | Two units = two firmware revisions (banks 1, 2, 3, 7 differ) |
 | UNRESOLVED_QUESTIONS / RESEARCH_LOG / CONTINUITY | Open points, log, state for resuming the work |

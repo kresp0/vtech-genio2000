@@ -19,7 +19,7 @@
 #define GE_REP_RATE     20	/* ticks between repeats (about 0.1 s) */
 #define GE_EXIT_HOLD    300	/* ticks of RESPUESTA held to leave the diagnostic (about 1.5 s) */
 #ifndef GE_DOC_MAX
-#define GE_DOC_MAX      6144	/* maximum capacity of the document in characters (the tests built a small variant with -DGE_DOC_MAX=n) */
+#define GE_DOC_MAX      3584	/* maximum capacity of the document in characters (the tests built a small variant with -DGE_DOC_MAX=n); D000-DBFF is left for sm_blob */
 #endif
 #define GE_RAM_END_MAX  0xDC00	/* the program data cannot go beyond here (the rest is stack: 0xDFF0 downwards) */
 #define GE_CHUNK        48	/* UTF-8 bytes per export frame */
@@ -378,7 +378,7 @@ static void compose_status(void) {
 
 static void compose_menu(void) {
 	ui_blank();
-	ui_puts(0, 0, "MENU (otra: salir)");
+	ui_puts(0, 0, "7 Guardar 8 Cargar");
 	ui_puts(1, 0, "1 Exportar 2 Diagn.");
 	ui_puts(2, 0, statusbar ? "3 Barra:SI 4 Nuevo" : "3 Barra:NO 4 Nuevo");
 	ui_puts(3, 0, "5 Redibuj. 6 Ayuda");
@@ -542,6 +542,25 @@ static void enter_diag(void) {
 	send_hello(); send_status(GE_ST_DIAG_ENTER, 0);
 }
 
+/* ---- SAVE / LOAD on the Super Memoria: sm_blob.s, kept in the second half of the EEPROM (selector 0x83), runs from
+ * D000 while the cartridges are swapped. The text is made contiguous first (gap at the end). */
+#define SM_P ((volatile byte *)0xDBD0)		/* OP, RES, BUF, LEN, CAP, NAME[16] (see sm_blob.s) */
+static const byte sm_stub[20] = {		/* at DBEC: copy D000-DBCF from page 0x83, back to page 0x80 */
+	0x3E, 0x83, 0xD3, 0x03, 0x21, 0x00, 0x80, 0x11, 0x00, 0xD0, 0x01, 0xD0, 0x0B, 0xED, 0xB0, 0x3E, 0x80, 0xD3, 0x03, 0xC9 };
+static void sm_run(byte op) {
+	word p = ed_gs;
+	byte i;
+	ed_goto(ED_LEN());
+	for (i = 0; i < 20; i++) ((byte *)0xDBEC)[i] = sm_stub[i];
+	SM_P[0] = op; *(word *)(SM_P + 2) = (word)ed_buf; *(word *)(SM_P + 4) = ed_gs; *(word *)(SM_P + 6) = ed_cap;
+	((void (*)(void))0xDBEC)();
+	if (*(word *)0xD000 != 0xE5DD) { ui_flash("FALTA LA PAGINA 0x83"); ed_goto(p); return; }	/* PUSH IX: sm_blob's first instruction */
+	((void (*)(void))0xD000)();
+	if (op == 2 && !SM_P[1]) { ed_gs = *(word *)(SM_P + 4); ed_ge = ed_cap; p = 0; ed_top = 0; }
+	ed_goto(p);
+	scr_invalidate();
+}
+
 static void menu_key(word u) {
 	mode = GE_MODE_EDIT;
 	switch (u) {
@@ -551,6 +570,8 @@ static void menu_key(word u) {
 	case '4': mode = GE_MODE_CONFIRM; break;
 	case '5': lcd_init(); lcd_cursor = 0; accents_setup(); scr_invalidate(); break;
 	case '6': mode = GE_MODE_HELP; help_page = 0; break;
+	case '7': sm_run(1); break;
+	case '8': sm_run(2); break;
 	}
 }
 

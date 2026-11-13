@@ -82,7 +82,7 @@ Every program shows what it looks like, from MAME, in the same style (the `examp
 
 | | |
 |---|---|
-| RAM | 8 KiB in total (`C000-DFFF`), shared with the stack and, if you use the firmware ISR, its variables. No known non-volatile storage for programs |
+| RAM | 8 KiB in total (`C000-DFFF`), shared with the stack and, if you use the firmware ISR, its variables. Files can be kept on the battery-backed Super Memoria cartridge (32 KiB) by swapping cartridges while running from RAM: `docs/SMFS.md`, `examples/text-editor` |
 | Code | 16 KiB visible per cartridge page (the examples use 11 to 16 KiB). Pages 2-7 of a larger cartridge: **untested** |
 | Screen | text only, 4 x 20, 8 user-defined 5 x 8 glyphs (CGRAM, read live: changing one changes every cell that uses it). `examples/kepler-demo` animates the whole screen by rewriting CGRAM about 337 times a second (tested on the unit) |
 | LCD timing | the firmware does not read the busy flag; leave at least about 40 us between writes |
@@ -91,7 +91,7 @@ Every program shows what it looks like, from MAME, in the same style (the `examp
 | Printer port | a two-way serial link to a PC: transmit on DATA0, receive on BUSY, every packet good at 2400-76800 baud on the unit, 115200 and 128000 experimental (`examples/pc-link`, `docs/hardware/PRINTER_PORT.md`). No interrupt is tied to BUSY: the program must be polling when a byte arrives. Selecting keyboard column 0 drives DATA0 low |
 | OFF key | not handled by the hardware or the cartridge ROM: your program must poll it (see section 3) |
 | Interrupts | the firmware starts a cartridge with interrupts disabled. Enable them only if you want the firmware's keyboard/LCD service |
-| Unknown | ports 0x02, 0x04-0x06 (written 0 at reset), the NMI, `/WR` to the cartridge (so RAM in the cartridge), the real capacity of the ROM |
+| Unknown | ports 0x02, 0x04-0x06 (written 0 at reset), the NMI, the real capacity of the ROM. (`/WR` does reach the cartridge: `docs/firmware/SUPER_MEMORIA.md`) |
 
 ## 6. Two firmware revisions
 Banks 1, 2, 3 and 7 differ between the two units dumped. Cartridge programs do not depend on them, but anything that calls into the BASIC or the data banks might (`docs/firmware/ROM_REVISIONS.md`).

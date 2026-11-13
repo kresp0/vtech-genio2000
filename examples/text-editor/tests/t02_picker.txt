@@ -1,0 +1,72 @@
+# SM_INIT=tests/out/files.bin: the picker skips PROG.BAS, refuses a text too big, loads BETA.TXT; replace ALFA.TXT.
+wait 2.5
+press RESPUESTA
+wait 0.3
+press 8
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart sm
+press INTRO
+waitfor 0 CARGAR (<- ->): 5
+expect 1 ALFA.TXT
+expect 2 00017 bytes
+press AVANCE
+wait 0.3
+expect 1 BETA.TXT
+press AVANCE
+wait 0.3
+expect 1 GRANDE.TXT
+press AVANCE
+wait 0.3
+expect 1 GRANDE.TXT
+press INTRO
+waitfor 0 Texto demasiado 5
+cart rom
+press INTRO
+wait 1
+press RESPUESTA
+wait 0.3
+press 8
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart sm
+press INTRO
+waitfor 0 CARGAR (<- ->): 5
+press AVANCE
+wait 0.3
+press RETROCESO
+wait 0.3
+expect 1 ALFA.TXT
+press RETROCESO
+wait 0.3
+expect 1 ALFA.TXT
+press AVANCE
+wait 0.3
+press INTRO
+waitfor 0 CARGADO. 5
+cart rom
+press INTRO
+wait 1
+expect 0 segundo texto
+expect 1 segundo texto
+type nuevo
+press RESPUESTA
+wait 0.3
+press 7
+waitfor 0 GUARDAR COMO (.TXT): 5
+press REPETIR / BORRAR
+press REPETIR / BORRAR
+press REPETIR / BORRAR
+press REPETIR / BORRAR
+type alfa
+press INTRO
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart sm
+press INTRO
+waitfor 1 ese nombre. 5
+press INTRO
+waitfor 0 GUARDADO. 10
+sram replaced.bin
+# tests/run_tests.sh checks replaced.bin with tools/smfs/smfs.py: ALFA.TXT 285 bytes, 21 blocks used
+cart rom
+press INTRO
+wait 1
+quit

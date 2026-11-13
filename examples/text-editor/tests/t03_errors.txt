@@ -1,0 +1,41 @@
+# Cancel, the editor still in, a wrong data CRC (SM_INIT=tests/out/badcrc.bin), then OFF.
+wait 2.5
+type abc
+press RESPUESTA
+wait 0.3
+press 8
+waitfor 0 CARGAR borra el 5
+press N
+wait 1
+expect 0 abc
+press RESPUESTA
+wait 0.3
+press 8
+waitfor 0 CARGAR borra el 5
+press INTRO
+waitfor 2 SUPER MEMORIA: INTRO 5
+press RESPUESTA
+wait 1
+expect 0 abc
+press RESPUESTA
+wait 0.3
+press 8
+press INTRO
+waitfor 2 SUPER MEMORIA: INTRO 5
+press INTRO
+waitfor 1 cartucho del editor. 5
+press INTRO
+waitfor 2 SUPER MEMORIA: INTRO 5
+cart sm
+press INTRO
+waitfor 0 CARGAR (<- ->): 5
+press INTRO
+waitfor 0 CARGADO, pero el CRC 5
+cart rom
+press INTRO
+wait 1
+expect 0 qrimera
+expectoff 0
+hold OFF 2
+expectoff 1
+quit
