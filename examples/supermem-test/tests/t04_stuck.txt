@@ -1,0 +1,29 @@
+# SM_FAULT=stuck: bit 3 of the byte at page 80, 9234 reads 1
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=next 10
+screen
+expect 0 80 bad 0001 @9234
+expect 1 Cells 81 ok
+press INTRO
+waitfor 3 INTRO=next 10
+press INTRO
+waitfor 3 N=skip 5
+press N
+waitfor 3 N=skip 5
+press N
+waitfor 3 REPETIR=again  OFF 5
+expect 0 Writes:Y  Cells:N
+quit

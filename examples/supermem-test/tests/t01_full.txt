@@ -1,0 +1,60 @@
+# Whole flow with a formatted Super Memoria: swap, read, dump, write tests, hot swap, back to the ROM.
+waitfor 0 SUPER MEMORIA TEST 5
+expect 1 Now running in RAM.
+cart none
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 0 Sig 55AAEE BB46 fmt
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 1 Sent. 120
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 2 Writes work.
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 0 A0-A13 ok
+expect 1 80=81? N  80=83? N
+expect 2 81=83? Y  Size 32K
+press INTRO
+waitfor 3 INTRO=next 10
+screen
+expect 0 Cells 80 ok
+expect 1 Cells 81 ok
+press INTRO
+waitfor 3 INTRO=next 10
+screen
+expect 0 Contents unchanged.
+press INTRO
+waitfor 3 N=skip 5
+cart none
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next REPETIR 10
+screen
+expect 0 Same after swap.
+press INTRO
+waitfor 3 N=skip 5
+cart none
+wait 0.5
+cart rom
+press INTRO
+waitfor 3 INTRO=next 10
+screen
+expect 2 Running from ROM: OK
+press INTRO
+waitfor 3 REPETIR=again  OFF 5
+screen
+expect 0 Writes:Y  Cells:Y
+expect 1 Pages: 80 81
+expect 2 Kept:Y Swap:Y ROM:Y
+quit

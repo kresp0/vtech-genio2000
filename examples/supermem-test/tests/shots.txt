@@ -1,0 +1,39 @@
+# Snapshots for the README sheet (tests/sheet.sh): start, read, dump, write, lines, cells, back in ROM, summary
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+snap
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+snap
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 1 Sending 81 A000 60
+snap
+waitfor 1 Sent. 60
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+snap
+press INTRO
+waitfor 3 INTRO=next 5
+snap
+press INTRO
+waitfor 3 INTRO=next 10
+snap
+press INTRO
+waitfor 3 INTRO=next 10
+press INTRO
+waitfor 3 N=skip 5
+press N
+waitfor 3 N=skip 5
+cart rom
+press INTRO
+waitfor 3 INTRO=next 10
+snap
+press INTRO
+waitfor 3 REPETIR=again  OFF 5
+snap
+quit

@@ -1,0 +1,17 @@
+# SM_FAULT=a13: A13 does not reach the SRAM, the two 8 KiB halves of the window are one
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 0 A 2000 0000
+quit

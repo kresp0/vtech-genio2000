@@ -1,0 +1,25 @@
+# Nothing in the slot after the swap (the model reads FF), then the test cartridge is still in
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+cart none
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 0 Sig FFFFFF FFFF none
+expect 3 INTRO=next
+cart rom
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 REPETIR=again  OFF 5
+press REPETIR / BORRAR
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+press INTRO
+waitfor 0 This is still the 5
+expectoff 0
+hold OFF 2
+expectoff 1
+quit

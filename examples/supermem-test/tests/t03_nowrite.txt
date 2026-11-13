@@ -1,0 +1,19 @@
+# SM_FAULT=nowr: writes never reach the cartridge
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 2 NO WRITE seen.
+press INTRO
+waitfor 3 REPETIR=again  OFF 5
+screen
+expect 0 Writes:N  Cells:-
+quit

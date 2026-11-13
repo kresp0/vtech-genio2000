@@ -1,0 +1,35 @@
+# SM_A14=bit1: the SRAM half follows bit 1 of the selector (as A14 of the EEPROM board does)
+waitfor 0 SUPER MEMORIA TEST 5
+wait 0.5
+cart sm
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=yes  N=no 5
+press N
+waitfor 3 INTRO=yes  N=no 5
+press INTRO
+waitfor 3 INTRO=next 5
+press INTRO
+waitfor 3 INTRO=next 5
+screen
+expect 1 80=81? Y  80=83? N
+expect 2 81=83? N  Size 32K
+press INTRO
+waitfor 3 INTRO=next 10
+screen
+expect 0 Cells 80 ok
+expect 1 Cells 83 ok
+press INTRO
+waitfor 3 INTRO=next 10
+expect 0 Contents unchanged.
+press INTRO
+waitfor 3 N=skip 5
+press N
+waitfor 3 N=skip 5
+press N
+waitfor 3 REPETIR=again  OFF 5
+screen
+expect 1 Pages: 80 83
+expect 2 Kept:Y Swap:- ROM:-
+quit
