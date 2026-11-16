@@ -1,6 +1,6 @@
 # Cartridge images
 
-Ready-to-burn images for an AT28C256 EEPROM (32 KiB) in a Genio 2000 cartridge, and for MAME's `-cart`. **None of them contains any part of the Genio's firmware** (checked: no 64-byte block of the ROM appears in any image). Check the SHA-256 sums in `SHA256SUMS` before burning. Nothing in this repository writes to a chip; burning is yours to do.
+Ready-to-burn images for an AT28C256 EEPROM (32 KiB) in a Genio 2000 cartridge, and for MAME's `-cart`.
 
 | Image | What it is | Source | Tested |
 |---|---|---|---|
