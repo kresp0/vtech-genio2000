@@ -32,6 +32,7 @@ Name coverage: **only about 35 functions have a name** (those in the table below
 | 7:6B94 | basic_detokenize_kw | `LIST`: token -> text from the table | CONFIRMED |
 | 7:59A2 | basic_error | `E` = code -> "?TEXT ERROR" | PROBABLE |
 | 7:412D | basic_stub_syntax_error | `LD E,2; JP 59A2` | CONFIRMED |
-| 5:4000 | activity_dispatch | `DB23` -> activity routine (CP 1..N / JP) | CONFIRMED |
-| 6:4000 | trampoline_to_bank7 | selects bank 7 and jumps to 4000 | CONFIRMED |
+| 5:0000 | activity_dispatch | dispatch chain over `DB23` (first `XOR A; LD (DFF7),A; LD A,(DB23)`): 25 `CP`/`JP` pairs for ids `01..17`, `19`, `1F` (id `18` absent); no match -> `JP 0030` (window 0) | CONFIRMED (static) |
+| 5:4000 | trampoline_to_bank7 | `DI; LD A,7; LD (DFF1),A; OUT (01),A; JP 4000` (re-enters window 1 on bank 7 = BASIC) | CONFIRMED |
+| 6:4000 / 7:4000 | halt_loop | `DI; JP 6EB8` (BASIC halt loop; reached when an activity jumps to window 1 with bank 6 or 7 selected) | CONFIRMED |
 The 74 API entries are in FIRMWARE_API.md.

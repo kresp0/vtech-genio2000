@@ -12,12 +12,12 @@ row3 C4 C5 C6 C7 D0 D1 D2 D3 D4 D5 D6 D7 E0 E1 E2 E3 E4 E5 E6 E7
 ```
   80 distinct addresses (test). **Observed anomaly**: the first character of row 1 is at `A8`, not at `C0`/`C8` (the pattern would be `C0`); it has not been explained (a design error absorbed by the hardware? the map of a 4-controller LCD module?). PROBABLE that it matches the "GL4" map tested on the real unit with the diagnostic ROMs; **not measured again here**.
 * **Character translation** (`B0:07A8`, CONFIRMED): AD->A9 (¡), A8->9F (¿), A4->9B (ñ), A5->9C (Ñ), A7->9E (º); everything else passes unchanged. That is, the internal text uses CP437/850-style codes for those 5 symbols and the LCD's CGROM has them at other positions (the CGROM is **reconstructed from photographs**, not extracted; BAD_DUMP in MAME).
-* Cursor: `DCF4`=column, `DCF5`=row (`006E` sets, `006B` reads); `DCF7`=0 hides the cursor (command `0C`), 1 shows it with a style according to `DCF6` (`0F` blinking / `0E` underline). `0062`/`0065` = cursor on/off. The position is sent to DDRAM at `062D` (address = `07EE[row*20+col]`).
+* Cursor: `DCF4`=column, `DCF5`=row (`006E` sets, `006B` reads; both use `D`=col, `E`=row); `DCF7`=0 hides the cursor (command `0C`), 1 shows it with a style according to `DCF6` (`0F` blinking / `0E` underline). `0062`/`0065` = cursor on/off (`DCF7`=1/0), `0068` = cursor home (`D=E=0`). The position is sent to DDRAM at `062D` (address = `07EE[row*20+col]`).
 * CGRAM: `0728` (A = character 0-7 -> address `0x40+8*A`, `HL` -> 8 bytes; interrupts with `DI`/`EI`). Fixed characters 0 and 1: `00 00 00 00 00 00 00 1F` (underline) and `1F x7,00` (block), (HYPOTHESIS: used as cursor/fill symbols; which routine uses them has not been verified).
 * Delays: `0689` (about 0x120 iterations) after each write, `068F` (about 0x3F0) after long commands; no busy-flag reading (there is no `IN` of port 0x0A in the decoded code): CONFIRMED.
 
-## Control codes (print routine `3572`, API `0x0077`)
-Detailed analysis pending (`351D` decides whether the character is printable; carry = ignore). See FIRMWARE_API.
+## Bounds and scrolling (print routine `3572`, API `0x0077`)
+The bounds guard `351D` is a **position** check, not a printability check: it returns carry=1 when `D` (col) >= `0x14` (20) or `E` (row) >= 4, so out-of-range writes are ignored. Scrolling: `0092` moves row `E` up into row `E-1` (no-op for `E=0`); `0095` scrolls the whole screen up (rows 1-3 into 0-2, then clears row 3). CONFIRMED (static); see FIRMWARE_API.
 
 ## Relation to the real hardware
 * 4x20/GL4 map and visual behaviour: tested on the unit by earlier sessions (see `docs/hardware/HARDWARE.md`); not repeated here.
