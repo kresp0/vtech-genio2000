@@ -3,14 +3,17 @@
 Second dump (2026-11-10), **another Genio 2000** (capture `capture_20261110_182327.bin`, sessions `06A1` and `0CCF`: 8/8 banks `COMPLETE_VERIFIED_BY_ROM_CRC`, 0 rejected frames, the two sessions identical byte for byte). The reference ROM remains the one from unit 1 (SHA-256 `f66f4d51...ea48`); unit 2 has SHA-256 `5e41fdab...cc771`. Neither has been modified. The ROM files are not part of this repository.
 
 ## Differences (CONFIRMED: byte-by-byte comparison of two verified dumps)
-| Bank | Unit 1 CRC-32 | Unit 2 CRC-32 | Different bytes | What it is |
+Per-bank SHA-256 (16 KiB each, regenerated from the two verified dumps):
+| Bank | Unit 1 SHA-256 | Unit 2 SHA-256 | Different bytes | What it is |
 |---|---|---|---:|---|
-| 0 | D49DECF0 | D49DECF0 | 0 | identical |
-| 4, 5, 6 | 8A1F0214, 63924486, 8F71AB6E | same | 0 | identical (words, activities, editor/calculator) |
-| 7 | F28A4E52 | 0468223B | **1** | `7:39AC` (logical `79AC`): `9C` -> `99` |
-| 1 | 67EBAB51 | 14879354 | 15,865 | question bank: **14 questions corrected/changed** (the bit stream shifts after the first one, hence so many bytes) |
-| 2 | 35C99AC6 | 13B41C7F | 16,331 | data of a still unknown format; it changes from offset 0 |
-| 3 | 021A7E5B | 992915F8 | 5,176 | offsets `0000-1449` change; from `144A` it is identical |
+| 0 | `456c1f75...e5aa` | same | 0 | identical |
+| 4, 5, 6 | `9d7ada9f...48b6`, `21b61ed4...0b60`, `be66c026...4bf0` | same | 0 | identical (words, activities, editor/calculator) |
+| 7 | `b0fa418c...0079` | `10ebaf05...8556` | **1** | `7:39AC` (logical `79AC`): `9C` -> `99` |
+| 1 | `7f091c9d...871f` | `13adf655...b695` | 15,865 | question bank: **14 questions corrected/changed** (the bit stream shifts after the first one, hence so many bytes) |
+| 2 | `d68f13a1...349a` | `64929f53...9ee9` | 16,331 | data of a still unknown format; it changes from offset 0 |
+| 3 | `61fb0fef...f65c` | `0ff3f36d...768e` | 5,176 | offsets `0000-1449` change; from `144A` it is identical |
+
+**Total: 37,373 of 131,072 bytes differ (28.51 %).** The code difference is a single byte (the `JR C` offset in bank 7); the rest is data in banks 1, 2 and 3.
 
 ### Bank 7: a single byte, in the BASIC file code
 `79AB: 38 xx  jr c,...` (xx = 9C -> `79AD+9C-100 = 7949`; xx = 99 -> `7946`). `7949` = `xor a ; ret`; `7946` = `pop bc ; pop hl ; pop af ; xor a ; ret`. In unit 1 the "does not fit" branch leaves **without undoing the `push`es** of the routine; unit 2 pops them before returning. Reading (PROBABLE, from code; not executed): **a stack imbalance fix** in the file-space allocation routine (`7:7994...`, uses the directory at `8050` and window 8000). It is the only code change between the units.

@@ -31,6 +31,7 @@ The `gl4000` driver uses 4 MHz ("probably not accurate"). The recordings and vid
 * Eight note stubs at `0x12F8…0x1337` set `HL = 218, 194, 172, 162, 144, 128, 114, 107` and `DE = 0x153…0x1A7`, with `DE x HL` ~constant (all notes last the same): a major scale (ratios 1.12, 1.27, 1.35, 1.51, 1.70, 1.91). At 4 MHz nominal 345, 387, 435, 461, 517, 579, 647 Hz.
 * Boot melody in MAME (4 MHz): 5 notes 305.5, 387.1, 460.2, 407.2, 387.1 Hz, ~0.27 s each (`tests/lua/port12_log.lua` + `tools/analyze_p12.py`).
 * Interrupts are enabled (`IFF1 = 1`) while notes play: the 50 Hz ISR runs inside the tone loop.
+* Note on the player's blocking: `0098` (`123D`) is fully synchronous — it runs the 8-entry sequence table at `12E6` (ids 0-7) through the player at `1258` with interrupts on, and returns only when the sequence ends or a key is pressed (CONFIRMED, static). An instruction-count simulation (z80sim, 12 M-instruction cap) of the full boot sequence does **not** finish any of the 8 tones within the cap, which conflicts with the real-unit melody duration of 2.67 s (video, §5.2) and the 2.59 s of MAME at the measured clock; the simulated durations are therefore **not** used anywhere in this document (anomaly, unresolved).
 
 ## 3. Measurements in MAME with the experimental `CLOCK` option (EMU)
 Note of 104 periods (HL = 194), speed relative to 4 MHz (`CLOCK` index 9), `tests/test_genio2000.py::test_clock_switch_follows_effective_clock_model`:

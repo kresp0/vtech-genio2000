@@ -4,6 +4,7 @@
 * `IM 1` at reset (0002). Vector 0x0038 -> `JP 0119` (ISR). `EI` at 10D8 (start-up) and 1210 (RST 30h).
 * **NMI (0x0066)**: there is no routine; that offset falls in the middle of `JP 34F9` (bytes `F9 34 C3`). It is inferred (PROBABLE) that the NMI line is unused or not connected. Not verified on HW.
 * Frequency of the periodic interrupt: **46.76 Hz measured on HW** (hwtest stage D v2, 1,000 IRQs in 21.39 s; the firmware counter `DB28/29` agrees) = 6.13179 MHz / 2^17 (46.78 Hz) within 0.05 %: **the divisor 2^17 of the CPU clock is the hypothesis** (HYPOTHESIS; the physical source is still unidentified: no visible timer in the ports). MAME uses an *invented* 50 Hz timer: it does not match the hardware.
+* **MAME timer semantics (EMU, from the MAME v0.289 sources, static analysis)**: the 50 Hz line is asserted as `HOLD_LINE` (held until acknowledged) and the Z80 core clears it at the moment of the interrupt acknowledgement, so each 20 ms tick produces exactly **one** ISR pass and the line is low for the whole interval between ticks. There is no re-entrant IRQ storm in the emulator: this is what lets blocking waits (the `0098` sound player, the menu poll at `10DF`) see key updates — the ISR's keyboard scan runs once per tick while the main code spins.
 
 ## Routine (0x0119-0x015B, 0x016A-0x018B)
 ```
