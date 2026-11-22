@@ -30,6 +30,20 @@ def test_boot_cartridge_probe():
     assert B[0][0x11B6:0x11B8] == bytes([0xFE, 0x47]) and B[0][0x11BC:0x11BE] == bytes([0xFE, 0x41])
     assert B[0][0x11C6:0x11C9] == bytes([0xC3, 0x04, 0x80])
 
+def test_callnz_not_callr():
+    # Regression: the "CARTUCHOS ADICIONALES" (id 0x23) path. 0x114F is the standard Z80
+    # CALL NZ,1E37 (3-byte little-endian operand, Zilog UM0080; MAME z80.lst 00c4 = CALL NZ,a).
+    # It is NOT a "CALLR +0x37" relative call landing mid-instruction at 0x1188; no such
+    # opcode exists in the Z80 set. Pins the bytes so the interpretation cannot drift back.
+    assert B[0][0x114D:0x1155] == bytes([0xFE, 0x23, 0xC4, 0x37, 0x1E, 0x28, 0x3A, 0xCD])
+    # ^ CP 23; CALL NZ,$1E37 (operand 37 1E); JR Z,$118E; CALL $1E37 (operand 37 1E)
+    assert B[0][0x1154:0x1157] == bytes([0xCD, 0x37, 0x1E])                              # unconditional CALL 1E37
+    # 1184 is a clean, instruction-aligned block (no mid-instruction landing from 114F):
+    assert B[0][0x1184:0x118E] == bytes([0x3E, 0x05, 0x32, 0xF1, 0xDF, 0xD3, 0x01, 0xC3, 0x00, 0x40])
+    # ^ LD A,05; LD (DFF1),A; OUT (01),A; JP 4000
+    # 1E37 is the tone-5 forever loop that CALL NZ,1E37 reaches for non-0x23 ids:
+    assert B[0][0x1E37:0x1E3E] == bytes([0x3E, 0x05, 0xCD, 0x98, 0x00, 0x18, 0xF9])       # LD A,05; CALL 0098; JR 1E37
+
 def test_api_jump_table():
     for a in range(0x3B, 0x119, 3):
         assert B[0][a] == 0xC3, hex(a)
