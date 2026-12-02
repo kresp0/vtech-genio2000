@@ -8,7 +8,7 @@
 ## Capabilities according to the evidence
 | Capability | Status | Note |
 |---|---|---|
-| Up to 128 KiB of ROM through pages | PROBABLE | A14-A16 driven by the system; only 80/81 used by the firmware, pages 2-7 **untested** |
+| Up to 128 KiB of ROM through pages | HW (64 KiB); PROBABLE (128 KiB) | Four distinct 16 KiB banks verified on Trivial Catala (2026-12-02); eight distinct banks and maximum capacity remain unverified |
 | More than 128 KiB with an own latch | HYPOTHESIS | requires writing a register in the cartridge; `/WR` present; not verified whether the system generates the write |
 | RAM in the cartridge | HW | `/WR` reaches the cartridge (the Super Memoria, `SUPER_MEMORIA.md`); the internal RAM (8 KiB at C000-DFFF) stays free for the program |
 | Keyboard/LCD reading through the firmware API | CONFIRMED (code) | requires `EI` and the ISR to stay alive; see INTERRUPTS |
@@ -29,3 +29,20 @@
 No voltages/currents are claimed: there are no verified electrical measurements beyond +5 V on contact 34. Bus contention: the cartridge must tri-state D0-D7 when /RD is not active and the page is not its own (HYPOTHESIS of good practice; there is no data on the ASIC).
 
 > **HW warning (2026-11-10):** do not use `HALT` in a cartridge. On the real unit `HALT` switched the unit off even with the firmware ISR healthy; to wait, use a loop (`jr $`) with `EI` if you need the interrupt refresh. The IRQ is about 46.8 Hz.
+
+## Commercial cartridge findings (2026-12-02)
+
+A GA cartridge has now been verified on physical hardware.
+
+The Trivial Catala dump establishes four distinct 16 KiB banks
+and demonstrates that commercial cartridges can execute code
+from the 4000-7FFF window using port 01.
+
+This does not change the conservative port restrictions for
+experimental cartridge programs.
+
+The RAM-resident dumper has also demonstrated continued execution
+after cartridge removal and a complete double-read verified
+commercial cartridge dump at 76800 baud.
+
+See [HW_RESULTS_20261202](HW_RESULTS_20261202.md).

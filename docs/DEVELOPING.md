@@ -14,23 +14,23 @@ How to write, build, test and burn a cartridge program for the Spanish VTech Gen
 ## 2. The machine in one page
 
 * **CPU** Z84C0006 (Z80), about 6.13 MHz (measured; `docs/hardware/CLOCK_AND_SOUND.md`). Interrupt mode 1 at **46.76 Hz**.
-* **Memory map**: `0000-3FFF` ROM bank 0 (fixed), `4000-7FFF` ROM window 1 (port 0x01), `8000-BFFF` window 2: internal ROM or **cartridge** (port 0x03), `C000-DFFF` **8 KiB RAM** (also seen at `E000-FFFF`). See `docs/hardware/MEMORY_MAP.md`.
+* **Memory map**: `0000-3FFF` ROM bank 0 (fixed), `4000-7FFF` window 1: internal ROM or cartridge (port 0x01; commercial ROM analysis + EMU), `8000-BFFF` window 2: internal ROM or **cartridge** (port 0x03), `C000-DFFF` **8 KiB RAM** (also seen at `E000-FFFF`). See `docs/hardware/MEMORY_MAP.md`.
 * **Ports**: `0x01`/`0x03` bank select, `0x0A`/`0x0B` LCD command/data, `0x10`/`0x11` keyboard (also printer lines: DATA0 = `0x10` bit 0 out, BUSY = `0x11` bit 5 in, both inverted; `docs/hardware/PRINTER_PORT.md`), `0x12` system: **bit 0 = power off**, bit 2 printer strobe, bit 3 speaker, bit 5 caps-lock LED. See `docs/firmware/IO_REGISTERS.md`.
 * **LCD**: HD44780, 4 x 20 characters, with the physical character set documented in `docs/hardware/CGROM.md` and 8 user glyphs (CGRAM). The firmware's interrupt routine normally refreshes the LCD from a RAM buffer and scans the keyboard (`docs/firmware/LCD_INTERNALS.md`, `KEYBOARD_INTERNALS.md`).
 * **Sound**: no sound chip; one bit (port 0x12 bit 3) toggled by software.
 
 ## 3. Cartridge programs
 
-A cartridge is a ROM visible at `8000-BFFF` (16 KiB window). On power-on the firmware looks at `8000-8003`:
+A cartridge ROM is initially probed at `8000-BFFF` (16 KiB window, port 0x03). Commercial cartridge code can also map it into `4000-7FFF` through port 0x01 (static analysis + EMU). On power-on the firmware looks at `8000-8003`:
 
 * `55 AA 59 45` ("YE"): jumps to `8004` **without menu or title screen**. The LCD is **not** initialised yet and interrupts are disabled (`docs/firmware/BOOT_SEQUENCE.md`, `CARTRIDGE_INTERFACE.md`).
-* From the CARTUCHOS ADICIONALES key the menu accepts `55 AA 47 41` ("GA", machine code) or `55 AA 11` (data). Only the first is useful to you, and it was **not tested on hardware**.
+* From the CARTUCHOS ADICIONALES key the menu accepts `55 AA 47 41` ("GA", machine code) or `55 AA 11` (data). The first is useful for machine-code programs and is now **verified on hardware** with Trivial Catala; the data-cartridge format remains untested on hardware.
 
 Rules learned on the real unit:
 
 1. **Do not execute `HALT`**: the unit switches off. To wait, use a loop (`jr $`), with `EI` if you need the interrupt routine.
 2. **Never write bit 0 of port 0x12** unless you want to power off. Writes to that port must be read-modify-write with bit 0 forced to 0 (`examples/text-editor/docs/LED_AND_POWEROFF.md`).
-3. Do not write ports 0x00, 0x01, 0x02, 0x04, 0x05, 0x06 (unknown or bank selects of the internal ROM). Port 0x03 selects cartridge pages (`0x80`+); only pages 80/81 are known to work.
+3. Do not write ports 0x00, 0x01, 0x02, 0x04, 0x05, 0x06 (unknown or bank selects of the internal ROM). Port 0x03 selects cartridge pages (`0x80`+); four distinct pages (80-83) have now been verified on the original Trivial Catala cartridge.
 4. Return to the firmware menu with `JP 0030` (RST 30h).
 5. The stack starts at `DFF0`. The firmware interrupt routine uses RAM from `DB00` up; if you keep interrupts enabled with the firmware ISR, keep your data below `DB00` (VGLDK puts variables at `C000`).
 6. Use the stable API of the firmware only where it is documented (`docs/firmware/FIRMWARE_API.md`); about 25 of its 74 entries are identified, and key reading and sound are **not**. VGLDK does not use the firmware API: it drives the LCD, keyboard and speaker ports directly, which is why it is the recommended route.
@@ -83,7 +83,7 @@ Every program shows what it looks like, from MAME, in the same style (the `examp
 | | |
 |---|---|
 | RAM | 8 KiB in total (`C000-DFFF`), shared with the stack and, if you use the firmware ISR, its variables. Files can be kept on the battery-backed Super Memoria cartridge (32 KiB) by swapping cartridges while running from RAM: `docs/SMFS.md`, `examples/text-editor` |
-| Code | 16 KiB visible per cartridge page (the examples use 11 to 16 KiB). Pages 2-7 of a larger cartridge: **untested** |
+| Code | 16 KiB visible per cartridge page (the examples use 11 to 16 KiB). Four distinct pages verified on Trivial Catala; eight distinct pages remain unverified |
 | Screen | text only, 4 x 20, 8 user-defined 5 x 8 glyphs (CGRAM, read live: changing one changes every cell that uses it). `examples/kepler-demo` animates the whole screen by rewriting CGRAM about 337 times a second (tested on the unit) |
 | LCD timing | the firmware does not read the busy flag; leave at least about 40 us between writes |
 | Sound | 1 bit. Pitch and tempo come from CPU timing, so with interrupts enabled the 46.76 Hz ISR steals cycles from a tone loop; the examples disable interrupts while playing |

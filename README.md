@@ -11,11 +11,26 @@ Documentation, measurements and tools for the Spanish **VTech Genio 2000**, a 19
 | Interrupt | IM 1 at 46.76 Hz, measured with a test cartridge on the real unit (about CPU clock / 2^17) |
 | Memory | 128 KiB firmware ROM in 8 distinct banks of 16 KiB (window switching through ports 01/03), 8 KiB RAM at C000-DFFF (mirrored at E000) |
 | Display | HD44780-type controller, 4 x 20 characters, own character set |
-| Cartridges | 36-contact connector; autostart (`55 AA 59 45`) and menu (`55 AA 47 41` / `55 AA 11`) signatures |
+| Cartridges | 36-contact connector; autostart (`55 AA 59 45`) and menu (`55 AA 47 41` / `55 AA 11`) signatures; original 64 KiB GA cartridge dumped and run in MAME |
 | Printer port | a two-way serial link to a PC from a cartridge (transmit on DATA0, receive on BUSY), 2400-76800 baud, measured on the unit ([`docs/hardware/PRINTER_PORT.md`](docs/hardware/PRINTER_PORT.md)) |
 | Firmware | two revisions known (two units): banks 0, 4, 5, 6 identical; 1, 2, 3, 7 differ |
 
 Details, evidence levels and open questions are in [`docs/`](docs/README.md).
+
+## Commercial cartridge preservation
+
+On 2026-12-02, the original **Trivial Catala** cartridge was
+successfully dumped twice on real hardware. Four distinct 16 KiB
+banks form a 64 KiB ROM image.
+
+Analysis revealed cartridge mapping through port `0x01`, in
+addition to the previously documented port `0x03`.
+
+The cartridge runs with the original system firmware in the
+corrected MAME driver.
+
+See [hardware results](docs/firmware/HW_RESULTS_20261202.md)
+and [bank switching](docs/firmware/BANK_SWITCHING.md).
 
 ## MAME
 The driver is submitted to MAME as a series of small pull requests. The first one is open: [mamedev/mame#16800](https://github.com/mamedev/mame/pull/16800). The firmware and the reconstructed character table are not part of the pull requests; they were sent to the MAME team separately (the character table is also in [`cgrom/`](cgrom/README.md)). Notes about the plan are in [`docs/mame/`](docs/mame/).

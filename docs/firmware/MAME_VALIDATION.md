@@ -24,3 +24,19 @@ Possible improvements suggested by these findings (not implemented): (1) documen
 * `IN 0x11` at rest = `5F` on HW versus `1F` in MAME (bit 6).
 * RAM mirrored at E000-FFFF on HW (read); MAME does not model it.
 * MAME's cartridge page mask (`&0x8F`): with the 32 KiB EEPROM of the RevD board only bit 1 changes the content; not conclusive (depends on the wiring of A14).
+
+## Original commercial cartridge (2026-12-02)
+
+Trivial Catala failed in the previous emulator because port 01
+could only select internal ROM.
+
+The cartridge writes 80 to port 01 and jumps to 4075.
+The corrected emulator maps cartridge ROM there.
+
+MAME commit [af6cb5ea](https://github.com/kresp0/mame/commit/af6cb5ea)
+also adds cartridge mirroring and size validation.
+
+The original 64 KiB candidate ROM now runs successfully with
+the original system firmware.
+
+See [HW_RESULTS_20261202](HW_RESULTS_20261202.md).

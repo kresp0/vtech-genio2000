@@ -26,9 +26,19 @@
 |---|---|---|
 | E1 | Cartridge with RAM at 8000-BFFF: write and read back | decides whether a cartridge with RAM/own latch is feasible (`/WR`). **Answered (HW, 2026-11-13)**: writes reach the Super Memoria RAM cartridge (`examples/supermem-test`, `SUPER_MEMORIA.md`). The stage K probe saw no write cycle on the EEPROM because that board's `/WE` is not connected |
 | E2 | Read port 0x00 (`IN` only) and 0x02-0x06 (read only) | confirm they are not readable / what is there. **DONE (HW 2026-11-10)**: 00-09 give FF; 0x11/0x12 repeat every 0x20. |
-| E3 | Cartridge with signature `47 41` and `11` in the menu | confirm the two modes of CARTUCHOS ADICIONALES. GA image prepared (`hwtest`), **not run** |
-| E4 | Pages 2-7 of a cartridge (128 KiB ROM with a mark per page) | confirm 3 page bits and maximum capacity. **Partial**: with 32 KiB only bit 1 moves A14; a larger ROM is missing |
+| E3 | Cartridge signatures `47 41` and `11` in the menu | **Partial (HW, 2026-12-02):** original GA cartridge Trivial Catala works through CARTUCHOS ADICIONALES; physical testing of the 11 data-cartridge format remains pending |
+| E4 | Pages 2-7 of a cartridge | **Partial (HW, 2026-12-02):** four distinct 16 KiB banks verified, mirrored across selectors 80-8F on Trivial Catala. Eight distinct pages and maximum capacity remain unverified |
 | E5 | Self-starting cartridge without `CALL 05CF` | confirm that the LCD stays uninitialised on HW as in EMU |
 | E6 | CPU and IRQ frequency (T7) | **DONE (HW 2026-11-10)**: CPU about 6.10-6.13 MHz, IRQ 46.76 Hz |
 | E7 | RX through the printer port (read 0x10/0x11) | **DONE (HW 2026-11-13)**: BUSY (0x11 bit 5, inverted) receives a soft UART from a USB-serial adapter at 2400-76800 baud reliably and 115200-128000 with a recording receiver (`examples/pc-link`, `docs/hardware/PRINTER_PORT.md`). Open: the electrical side of BUSY and the other status lines |
 | E8 | Press key combinations at start-up ("service mode" style) after the Q8/Q9 analysis | hidden functions |
+
+## New questions (2026-12-02)
+
+- Full hardware decoding of port 01 cartridge selectors.
+- Does port 00 also support cartridge mapping?
+- Is cartridge mirroring entirely determined by external ROM wiring?
+- Maximum physical cartridge ROM capacity.
+- Physical validation of the 11 signature.
+
+See [HW_RESULTS_20261202](HW_RESULTS_20261202.md).

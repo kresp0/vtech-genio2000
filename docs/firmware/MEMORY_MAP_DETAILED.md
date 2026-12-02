@@ -4,7 +4,7 @@
 | Range | Device | Control | Evidence |
 |---|---|---|---|
 | 0000-3FFF | ROM bank 0 | fixed: no code writes port 0x00 (all decoded `OUT`: 0x01-0x06, 0x0A, 0x0B, 0x10-0x12) | CONFIRMED (static) |
-| 4000-7FFF | ROM, bank = `OUT (01h)`; RAM shadow `DFF1` | selectors 0-0x1F -> bank `n & 7` | HW (selectors), CONFIRMED (use) |
+| 4000-7FFF | internal ROM or cartridge; port 0x01, shadow `DFF1` | internal selectors 0-0x1F -> bank `n & 7`; cartridge selector 80 used by Trivial Catala; see BANK_SWITCHING | HW (internal ROM); static + EMU (cartridge) |
 | 8000-BFFF | internal ROM (`OUT (03h)` = 1,3,4,6...) or cartridge (`OUT (03h)` = 0x80+); shadow `DFF3` | see BANK_SWITCHING | CONFIRMED/EMU |
 | C000-DFFF | RAM 8 KiB (GM76C88AL-15, photograph of the board) | initial stack `SP=DFF0`. **HW (hwtest, 2026-11-10): not zeroed at start-up**: 72 % of the 4-byte words are `70 C1 07 1C` (start-up only initialises specific variables; origin of the pattern: UNKNOWN, may be leftover from earlier starts) | HW (photograph, content) + CONFIRMED |
 | E000-FFFF | **Mirror of RAM C000-DFFF** (A13 not decoded): 61 of 64 blocks of 128 B identical to their pair; the other 3 changed during the copy. Only read was tested; not used by the firmware | HW (read) |

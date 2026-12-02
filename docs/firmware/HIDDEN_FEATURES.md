@@ -2,7 +2,7 @@
 
 | Candidate | Evidence | Status |
 |---|---|---|
-| Support for **"GA" machine-code cartridges** from the menu (besides `YE` at start-up) | `B0:11B6-11C6` | CONFIRMED in the bytes; the known commercial cartridge uses `55 AA 11`. Possible "unannounced" feature |
+| Support for **"GA" machine-code cartridges** from the menu (besides `YE` at start-up) | `B0:11B6-11C6` | CONFIRMED in the bytes and on HW with Trivial Catala (2026-12-02); commercial GA cartridges are now verified |
 | **RST 30h = restart to the menu** | `B0:0030` | CONFIRMED |
 | **RAM for RST/statement hooks** (D000.., D152..) and the ISR hook pointer (`DFF5`) | `B0:0FF5`, `B7:6F32` | CONFIRMED; allows extending BASIC *from machine code* |
 | **BASIC with removed statements**: 55 keywords blanked (no PEEK/POKE/CALL/USR/OUT/INP/DEF/ON/...); their handlers go to `SYNTAX ERROR` | `B7:5650..`, `B7:5822..` | CONFIRMED: **there is no route to machine code from BASIC**. The 5 commands `FORMAT LOAD SAVE DIR ERASE` and `LPRINT` do exist |

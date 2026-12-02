@@ -44,3 +44,21 @@ The experimental branch `genio2000-dev` (PR 8 + one commit): the `CLOCK` and `IR
 
 ## Open items that do not block PR 1
 Ports 0x02/0x04/0x05/0x06 and the printer (unmapped on purpose), ROM capacity (T9), the unexplained 6 % in the welcome typing, the CGROM being a reconstruction (PR 3 may be refused or ask for a real dump).
+
+## Commercial cartridge correction (2026-12-02)
+
+A further correction is available on genio2000-dev:
+
+https://github.com/kresp0/mame/commit/af6cb5ea
+
+- Cartridge selection through port 01.
+- Cartridge ROM mirroring.
+- Cartridge image size validation.
+
+Validated manually with the original Trivial Catala cartridge
+dump and original system firmware.
+
+For upstream review, consider separating these changes and
+adding automated regression coverage.
+
+No upstream PR is claimed for this correction yet.

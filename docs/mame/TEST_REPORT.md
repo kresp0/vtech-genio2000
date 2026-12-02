@@ -106,3 +106,25 @@ Local `hd44780_a00.bin` is a stand-in (documented in PRESERVATION_MANIFEST.md), 
 * Branches `genio2000-r2-pr1..8` (base d077ea24), then public branches `genio2000-system` ... `genio2000-lcd-contrast`, `genio2000-photographic-layout` on master 5b02f514. Driver-only build (`REGENIE=1`, needed for the device list of PR 7 and the layout of PR 9), `-validate` OK and 0 warnings in `pc2000.cpp` for all of them. Suite results (`GENIO_CANDIDATE=1`): PR 1 9 pass / 29 fail, PR 2 11 / 27, PR 3 33 / 5, PR 4 34 / 4, PR 5 35 / 3, PR 6 36 / 2, PR 7 36 / 2 (the failures exercise features of later PRs or need the Spanish character set), PR 8 and PR 9 38 pass, 13 skipped, equal test by test to the original PR 8 (38 / 13) before the consolidation.
 * Full MAME build (release) and full DEBUG=1 build of the state ending with PR 8 (d077ea24): 0 warnings in `pc2000.cpp`, `-validate` OK for `mame` and `mamed`, 20 s debug run without assertion.
 * Test harness: `-snapview native` added to the invocations (needed from PR 9 on; harmless before).
+
+## Commercial cartridge validation (2026-12-02)
+
+Manual test on MAME 0.289, GCC 14.2.0, branch genio2000-dev,
+commit `af6cb5ea`.
+
+| Test | Result |
+|---|---|
+| Original system firmware with Trivial Catala, before fix | FAIL |
+| Manually mirrored 256 KiB image before fix | FAIL |
+| Debugger trace of cartridge entry | identified missing port 01 cartridge mapping |
+| Corrected driver with original 64 KiB candidate ROM | PASS (manual) |
+
+Build required `libsdl2-ttf-dev` for linking.
+
+This is an additional manual test, not a rerun of the
+historical automated regression suite.
+
+The existing CGROM BAD_DUMP/checksum warnings did not prevent
+this successful commercial cartridge test.
+
+See [HW_RESULTS_20261202](../firmware/HW_RESULTS_20261202.md).

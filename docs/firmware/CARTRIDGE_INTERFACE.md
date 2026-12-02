@@ -27,3 +27,19 @@
 
 ## Leaving a cartridge to the menu
 `JP 0030` (RST 30h) -> `11E6`: soft restart (CONFIRMED in the bytes; not tested in EMU with a cartridge). A `GA`/`YE` cartridge has no documented "clean" return other than that jump or restarting.
+
+## Original commercial cartridge validated (2026-12-02)
+
+**HW:** Trivial Catala confirms that the GA signature
+(`55 AA 47 41`) launches a commercial machine-code cartridge
+through CARTUCHOS ADICIONALES.
+
+The dumped ROM contains four distinct 16 KiB banks.
+Selectors 80-8F repeat these four banks.
+
+The cartridge also maps ROM into 4000-7FFF through port 01
+(static analysis + successful EMU validation).
+
+The 11 data-cartridge format still lacks a physical test.
+
+See [HW_RESULTS_20261202](HW_RESULTS_20261202.md).

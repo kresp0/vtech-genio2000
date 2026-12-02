@@ -27,3 +27,14 @@ Method errors corrected during the work (so they are not repeated): (a) `unidasm
 | 16 | external additional report (audit of the ZIP): its bank 4/1 figures, repeated tails and bank selectors were checked against the tables/ROM/`.io` traces; local `z80core.py` incorporated; `hwtest` + stage K (`/WR` probe) | 3 new tests in `test_findings.py`; its description of `hwtest` ("limited to extraction") does not correspond to this work |
 | 17 | second Genio 2000 dumped (2 verified sessions): per-bank diff, extraction of bank 1, disassembly of the only different byte of bank 7; clue of a RAM cartridge for LOAD/SAVE | `ROM_REVISIONS.md` |
 | 18 | hwtest run on HW (2 batches, 2026-11-10): clock, IRQ 46.76 Hz, port 03, RAM mirror, `HALT` switches off, LCD/LED, ON restarts; review of all the documents | `HW_RESULTS_20261110.md` |
+
+## 2026-12-02: commercial cartridge preservation
+
+- First double-read verified dump of Trivial Catala.
+- Four distinct ROM banks, mirrored over selectors 80-8F.
+- Physical validation of the GA menu cartridge signature.
+- Identified cartridge mapping through port 01.
+- Corrected MAME and confirmed execution with original firmware.
+
+Evidence and preservation metadata:
+[HW_RESULTS_20261202](HW_RESULTS_20261202.md).

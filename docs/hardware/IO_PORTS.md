@@ -6,7 +6,7 @@ activities, BASIC, OFF) and `tests/lua/io_inventory.lua`; the numbers are specif
 | Port | Dir | Function | Class | Evidence |
 |---|---|---|---|---|
 | 0x00 | W | ROM window 0x0000. **Never written** in any scenario or by static analysis; banks 7 contains `IN A,(00)` / `OUT (00),A` stubs with no known caller | FW (unused) / UNK (really bidirectional?) | earlier static-analysis report (not included) §4.2; EMU survey: no access |
-| 0x01 | W | ROM window 0x4000. boot `0`; activities `5`, BASIC/editor `7` | **HW** (selectors 0x00-0x1F), EMU | sessions 010C/0113; survey: values 00, 05, 07 |
+| 0x01 | W | window 4000-7FFF: internal ROM; cartridge with bit 7 set (corrected MAME) | HW (internal selectors 00-1F); static + EMU (commercial cartridge) | sessions 010C/0113; survey: 00, 05, 07; Trivial Catala writes 80; full HW decoding pending |
 | 0x02 | W | reset value 0 only | FW | `XOR A; OUT 01..05` at 0x0FB5 / 0x11E9; function UNK |
 | 0x03 | W | window 0x8000: 0x80 = cartridge probe, 00/03/04/06 internal entries, 80/81 cartridge pages | FW + EMU | survey values 00 03 04 06 80 |
 | 0x04, 0x05 | W | reset value 0 only; function UNK | FW | as 0x02 |
@@ -22,3 +22,6 @@ activities, BASIC, OFF) and `tests/lua/io_inventory.lua`; the numbers are specif
 
 No hardware function in this table was added to fill gaps: ports 0x02, 0x04, 0x05, 0x06 are deliberately left unmapped.
 Open questions are listed in `KNOWN_LIMITATIONS.md`.
+
+Commercial cartridge update (2026-12-02):
+[hardware results and port 01 mapping](../firmware/HW_RESULTS_20261202.md).
