@@ -1,7 +1,7 @@
 # Licensing and what is not in this repository
 
 ## Licences
-* **Code and tools** (everything under `tools/` and the other code outside `examples/` that is the author's own work): **0BSD**, see `LICENSE`: use, copy, modify and distribute it for any purpose, with or without fee, without conditions. The `hwtest` images in `release/` are an exception: they are built against VGLDK (see the next item).
+* **Code and tools** (everything under `tools/` and the other code outside `examples/` that is the author's own work): **0BSD**, see `LICENSE`: use, copy, modify and distribute it for any purpose, with or without fee, without conditions. The `hwtest` images in `release/` are an exception: they are built against VGLDK (see the next item). `tools/cpu-clock-diag` and its images are another: **GPL-3.0-or-later**, because it includes the serial transmitter of the ROM dumper.
 * **Examples** (`examples/`) and the images in `release/`: GPL-3.0-or-later, because they are built against VGLDK (GPL-3.0), which is not included; see `examples/README.md`.
 * **Documentation** (`docs/` and the README files), **photographs** (`photos/`) and the **reconstructed character table** of the LCD with its photographs (`cgrom/`): dedicated to the public domain under **CC0 1.0 Universal**, see `LICENSE-CC0` (https://creativecommons.org/publicdomain/zero/1.0/). No attribution is required; a link back is welcome. The photographs are the author's own.
 * Until 2026-11-13 the code outside `examples/` was released under BSD-3-Clause and the documentation, photographs and character table under CC BY 4.0; copies taken then may still be used under those terms.

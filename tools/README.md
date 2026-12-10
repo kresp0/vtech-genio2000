@@ -9,6 +9,7 @@ git clone https://github.com/kresp0/vtech-genio2000-rom-dumper tools/dumper
 | Directory | What it is | Needs |
 |---|---|---|
 | `hwtest/` | Test cartridge that measures the real unit (clock, IRQ rate, ports, LCD, RAM, port 03) and its receiver; `results/` holds two real runs | a clone of the dumper repository (below), SDCC 4.5, Python 3 + pyserial |
+| `cpu-clock-diag/` | Cartridge and receiver that time exact Z80 loops over the printer port to measure the effective CPU frequency, with the sessions measured on a unit | sdcc, Python 3; pytest, `z80` (pip), MAME for the tests |
 | `analysis/` | Z80 disassembler, tracing, extractors for the BASIC tables and the data banks, MAME Lua probes | your own ROM dump (`GENIO_ROM`), `unidasm` from MAME, Python 3 |
 | `analysis-tests/` | Tests that pin the findings of the firmware documents | your own ROM dump |
 | `example-cartridge/` | A minimal machine-code cartridge that prints a message through the firmware API | SDCC |

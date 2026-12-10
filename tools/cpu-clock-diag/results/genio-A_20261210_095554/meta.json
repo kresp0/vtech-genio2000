@@ -1,0 +1,11 @@
+{
+ "unit": "genio-A",
+ "power": "batteries",
+ "note": "",
+ "port": "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0",
+ "plan_build_id": "0A8721EC",
+ "started_utc": "2026-12-10T08:55:54.057701+00:00",
+ "host": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+ "ntp_synchronized": true,
+ "minutes_since_power_on_at_start": null
+}
